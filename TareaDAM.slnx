@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="CodigoPostal/CodigoPostal.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="EliminarElementos/EliminarElementos.csproj" Id="d1649a81-5f91-4b02-98ad-f764f38e0380">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="Premios/Premios.csproj" Id="382d1836-93a7-46aa-83cd-ce9f231e0164">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Premios.ViewModels"
+             x:Class="Premios.Views.ConfiguracionPage"
+             Background="#F0F4F8">
+
+    <ContentPage.BindingContext>
+        <viewmodels:ConfiguracionViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="15"
+                               Spacing="10">
+
+                <CollectionView ItemsSource="{Binding MenuPrincipal}"
+                              SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    Margin="0,5"
+                                    Padding="0">
+                                <Border.Shadow>
+                                    <Shadow Brush="LightGray"
+                                            Offset="0,2"
+                                            Radius="4"
+                                            Opacity="0.2"/>
+                                </Border.Shadow>
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ConfiguracionViewModel}}, Path=ItemTappedCommand}"
+                                                        CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+
+                                <Grid ColumnDefinitions="50,*,Auto"
+                                      Padding="15"
+                                      ColumnSpacing="15">
+
+                                    <Border Grid.Column="0"
+                                            BackgroundColor="{Binding IconoColor}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 8"
+                                            WidthRequest="35"
+                                            HeightRequest="35"
+                                            VerticalOptions="Center">
+                                        <Image Source="{Binding Icono}"
+                                               WidthRequest="20"
+                                               HeightRequest="20"
+                                               Aspect="AspectFit"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+                                    </Border>
+
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Titulo}"
+                                           TextColor="#2C3E50"
+                                           FontSize="16"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Grid.Column="2"
+                                           Text="›"
+                                           TextColor="#BDC3C7"
+                                           FontSize="24"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <BoxView HeightRequest="15"
+                         Color="Transparent"/>
+
+                <CollectionView ItemsSource="{Binding MenuSecundario}"
+                              SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="White"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    Margin="0,5"
+                                    Padding="0">
+                                <Border.Shadow>
+                                    <Shadow Brush="LightGray"
+                                            Offset="0,2"
+                                            Radius="4"
+                                            Opacity="0.2"/>
+                                </Border.Shadow>
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:ConfiguracionViewModel}}, Path=ItemTappedCommand}"
+                                                        CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+
+                                <Grid ColumnDefinitions="50,*,Auto"
+                                      Padding="15"
+                                      ColumnSpacing="15">
+
+                                    <Border Grid.Column="0"
+                                            BackgroundColor="{Binding IconoColor}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 8"
+                                            WidthRequest="35"
+                                            HeightRequest="35"
+                                            VerticalOptions="Center">
+                                        <Image Source="{Binding Icono}"
+                                               WidthRequest="20"
+                                               HeightRequest="20"
+                                               Aspect="AspectFit"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+                                    </Border>
+
+                                    <Label Grid.Column="1"
+                                           Text="{Binding Titulo}"
+                                           TextColor="#2C3E50"
+                                           FontSize="16"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Grid.Column="2"
+                                           Text="›"
+                                           TextColor="#BDC3C7"
+                                           FontSize="24"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <BoxView HeightRequest="20"
+                         Color="Transparent"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Border Grid.Row="1"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                Padding="0">
+            <Border.Shadow>
+                <Shadow Brush="Gray"
+                        Offset="0,-2"
+                        Radius="10"
+                        Opacity="0.1"/>
+            </Border.Shadow>
+
+            <Grid ColumnDefinitions="*,*,*"
+                  HeightRequest="65"
+                  Padding="10,5">
+
+                <VerticalStackLayout Grid.Column="0"
+                                   Spacing="5">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer />
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="icon_home.png"
+                           WidthRequest="24"
+                           HeightRequest="24"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Inicio"
+                           TextColor="#95A5A6"
+                           FontSize="12"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1"
+                                   Spacing="5">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer />
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="icon_calendar.png"
+                           WidthRequest="24"
+                           HeightRequest="24"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Desafíos diarios"
+                           TextColor="#95A5A6"
+                           FontSize="12"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2"
+                                   Spacing="5">
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer />
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="icon_profile.png"
+                           WidthRequest="24"
+                           HeightRequest="24"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Perfil"
+                           TextColor="#3498DB"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

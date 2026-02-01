@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:CodigoPostal.ViewModels"
+             x:Class="CodigoPostal.Views.CodigoPostalPage"
+             Title="Mí Código Postal"
+             BackgroundColor="#F5F5F0">
+
+    <ContentPage.BindingContext>
+        <viewmodels:CodigoPostalViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                           Spacing="15">
+
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="20"
+                    Shadow="{Shadow Brush=Gray, Offset='0,2', Radius=8, Opacity=0.3}">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Border Stroke="#D3D3C5"
+                            StrokeThickness="1"
+                            BackgroundColor="#FAFAF5"
+                            StrokeShape="RoundRectangle 5"
+                            Padding="0">
+                        <Entry Placeholder="País"
+                               Text="{Binding Pais}"
+                               TextColor="#5A5A4A"
+                               PlaceholderColor="#8A8A7A"
+                               BackgroundColor="Transparent"
+                               FontSize="16"
+                               Margin="10,5"/>
+                    </Border>
+
+                    <Border Stroke="#D3D3C5"
+                            StrokeThickness="1"
+                            BackgroundColor="#FAFAF5"
+                            StrokeShape="RoundRectangle 5"
+                            Padding="0">
+                        <Entry Placeholder="Estado"
+                               Text="{Binding Estado}"
+                               TextColor="#5A5A4A"
+                               PlaceholderColor="#8A8A7A"
+                               BackgroundColor="Transparent"
+                               FontSize="16"
+                               Margin="10,5"/>
+                    </Border>
+
+                    <Border Stroke="#D3D3C5"
+                            StrokeThickness="1"
+                            BackgroundColor="#FAFAF5"
+                            StrokeShape="RoundRectangle 5"
+                            Padding="0">
+                        <Entry Placeholder="Dirección"
+                               Text="{Binding Direccion}"
+                               TextColor="#5A5A4A"
+                               PlaceholderColor="#8A8A7A"
+                               BackgroundColor="Transparent"
+                               FontSize="16"
+                               Margin="10,5"/>
+                    </Border>
+
+                    <Button Text="BUSCAR"
+                            Command="{Binding BuscarCommand}"
+                            BackgroundColor="#D3D3C5"
+                            TextColor="#5A5A4A"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            CornerRadius="5"
+                            HeightRequest="50"
+                            Margin="0,10,0,0"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Espaciador -->
+            <BoxView HeightRequest="40"
+                     Color="Transparent"/>
+
+            <!-- Botón con icono de localización -->
+            <Button Text="📍 BUSCAR CON MI LOCALIZACIÓN"
+                    Command="{Binding BuscarConLocalizacionCommand}"
+                    BackgroundColor="#D3D3C5"
+                    TextColor="#3A3A2A"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    Padding="20,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

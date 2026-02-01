@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:EliminarElementos.ViewModels"
+             x:Class="EliminarElementos.Views.EliminarElementosPage"
+             Title="Eliminar elementos sugeridos"
+             BackgroundColor="#1E1E1E">
+    <ContentPage.BindingContext>
+        <viewmodels:EliminarElementosViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="20">
+            <Label Text="Eliminar elementos sugeridos"
+                   TextColor="white"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   Margin="0,0,0,10"/>
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="15"
+                  RowSpacing="15">
+                <Border Grid.Row="0"
+                        Grid.Column="0"
+                        BackgroundColor="#2D2D2D"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 15"
+                        Padding="20">
+                    
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding RevisarCommand}"
+                                              CommandParameter="{Binding ElementosSugeridos[0]}"/>
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Image Source="icon_photos.png"
+                               WidthRequest="50"
+                               HeightRequest="50"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Start"/>
+
+                        <Label Text="Fotos y videos grandes"
+                               TextColor="White"
+                               FontSize="14"
+                               LineBreakMode="WordWrap"/>
+
+                        <Label Text="12 GB+"
+                               TextColor="#B0B0B0"
+                               FontSize="12"/>
+
+                        <Label Text="Revisar"
+                               TextColor="#84B4F8"
+                               FontSize="12"
+                               FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" 
+                        Grid.Column="1"
+                        BackgroundColor="#2D2D2D"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 15"
+                        Padding="20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding RevisarCommand}" 
+                                            CommandParameter="{Binding ElementosSugeridos[1]}"/>
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Image Source="icon_drive.png"
+                               WidthRequest="50"
+                               HeightRequest="50"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Start"/>
+
+                        <Label Text="Archivos grandes de Drive"
+                               TextColor="White"
+                               FontSize="14"
+                               LineBreakMode="WordWrap"/>
+
+                        <Label Text="3 GB"
+                               TextColor="#B0B0B0"
+                               FontSize="12"/>
+
+                        <Label Text="Revisar"
+                               TextColor="#8AB4F8"
+                               FontSize="12"
+                               FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" 
+                        Grid.Column="0"
+                        BackgroundColor="#2D2D2D"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 15"
+                        Padding="20">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding RevisarCommand}" 
+                                            CommandParameter="{Binding ElementosSugeridos[2]}"/>
+                    </Border.GestureRecognizers>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Image Source="icon_trash.png"
+                               WidthRequest="50"
+                               HeightRequest="50"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Start"/>
+
+                        <Label Text="Correos en la papelera"
+                               TextColor="White"
+                               FontSize="14"
+                               LineBreakMode="WordWrap"/>
+
+                        <Label Text="620 kB"
+                               TextColor="#B0B0B0"
+                               FontSize="12"/>
+
+                        <Label Text="Revisar"
+                               TextColor="#8AB4F8"
+                               FontSize="12"
+                               FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <BoxView HeightRequest="20"
+                     Color="Transparent"/>
+
+            <Label Text="Liberar espacio por servicio"
+                   TextColor="White"
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,10"/>
+
+            <Border BackgroundColor="#2D2D2D"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 15"
+                    Padding="15">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+
+                <Grid ColumnDefinitions="60,*,Auto"
+                      ColumnSpacing="15">
+
+                    <Image Grid.Column="0"
+                           Source="icon_google_photos.png"
+                           WidthRequest="40"
+                           HeightRequest="40"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center"/>
+
+                    <Label Grid.Column="1"
+                           Text="Google Fotos"
+                           TextColor="White"
+                           FontSize="16"
+                           VerticalOptions="Center"/>
+
+                    <Label Grid.Column="2"
+                           Text="›"
+                           TextColor="#B0B0B0"
+                           FontSize="24"
+                           VerticalOptions="Center"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
